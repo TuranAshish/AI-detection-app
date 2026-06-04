@@ -1,0 +1,403 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  background: #020617;
+  color: #f8fafc;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(34, 197, 94, 0.26), transparent 34%),
+    radial-gradient(circle at 80% 10%, rgba(56, 189, 248, 0.22), transparent 32%),
+    radial-gradient(circle at bottom right, rgba(168, 85, 247, 0.2), transparent 32%),
+    linear-gradient(135deg, #020617, #07111f 45%, #020617);
+  overflow-x: hidden;
+}
+
+button,
+select,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app {
+  width: min(1380px, 94vw);
+  margin: 0 auto;
+  padding: 38px 0 44px;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.badge {
+  width: fit-content;
+  margin: 0 auto 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  color: #bbf7d0;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  box-shadow: 0 18px 70px rgba(34, 197, 94, 0.14);
+  backdrop-filter: blur(18px);
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 6vw, 5.8rem);
+  line-height: 0.95;
+  letter-spacing: -0.08em;
+}
+
+.hero h1 span {
+  display: block;
+  background: linear-gradient(90deg, #22c55e, #38bdf8, #a78bfa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  width: min(760px, 92%);
+  margin: 18px auto 0;
+  color: #cbd5e1;
+  font-size: 1.08rem;
+  line-height: 1.7;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(320px, 0.8fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.cameraPanel,
+.sidePanel,
+.glassCard,
+.tipCard,
+.metricCard {
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background:
+    linear-gradient(135deg, rgba(15, 23, 42, 0.82), rgba(15, 23, 42, 0.42)),
+    rgba(2, 6, 23, 0.6);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.36);
+  backdrop-filter: blur(22px);
+}
+
+.cameraPanel {
+  padding: 18px;
+  border-radius: 32px;
+}
+
+.cameraTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: center;
+  padding: 4px 4px 16px;
+}
+
+.cameraTop h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.cameraTop p {
+  margin: 5px 0 0;
+  color: #94a3b8;
+}
+
+.statusDot {
+  min-width: 74px;
+  text-align: center;
+  padding: 9px 14px;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: #fecaca;
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(248, 113, 113, 0.24);
+}
+
+.statusDot.active {
+  color: #bbf7d0;
+  background: rgba(34, 197, 94, 0.15);
+  border-color: rgba(34, 197, 94, 0.35);
+  box-shadow: 0 0 30px rgba(34, 197, 94, 0.18);
+}
+
+.videoShell {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 26px;
+  background:
+    linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(2, 6, 23, 0.95)),
+    #020617;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hiddenCanvas {
+  display: none;
+}
+
+.cameraPlaceholder {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 28px;
+  color: #cbd5e1;
+  background:
+    radial-gradient(circle at center, rgba(34, 197, 94, 0.12), transparent 38%),
+    rgba(2, 6, 23, 0.86);
+}
+
+.cameraPlaceholder svg {
+  color: #22c55e;
+  filter: drop-shadow(0 0 22px rgba(34, 197, 94, 0.35));
+}
+
+.cameraPlaceholder h3 {
+  margin: 14px 0 6px;
+  font-size: 1.35rem;
+}
+
+.cameraPlaceholder p {
+  margin: 0;
+  color: #94a3b8;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  padding-top: 16px;
+  flex-wrap: wrap;
+}
+
+.primaryBtn,
+.dangerBtn,
+select {
+  border: 0;
+  min-height: 48px;
+  border-radius: 16px;
+  padding: 0 18px;
+}
+
+.primaryBtn,
+.dangerBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-weight: 900;
+}
+
+.primaryBtn {
+  color: #04130a;
+  background: linear-gradient(135deg, #22c55e, #86efac);
+  box-shadow: 0 18px 45px rgba(34, 197, 94, 0.22);
+}
+
+.dangerBtn {
+  color: #ffffff;
+  background: linear-gradient(135deg, #ef4444, #fb7185);
+  box-shadow: 0 18px 45px rgba(239, 68, 68, 0.18);
+}
+
+select {
+  flex: 1;
+  min-width: 220px;
+  color: #e2e8f0;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  outline: none;
+}
+
+.sidePanel {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 32px;
+}
+
+.metricGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 11px;
+}
+
+.metricCard {
+  border-radius: 22px;
+  padding: 16px;
+}
+
+.metricCard svg {
+  color: #38bdf8;
+}
+
+.metricCard span {
+  display: block;
+  margin-top: 12px;
+  color: #94a3b8;
+  font-size: 0.82rem;
+}
+
+.metricCard strong {
+  display: block;
+  margin-top: 5px;
+  font-size: 1.25rem;
+}
+
+.glassCard,
+.tipCard {
+  border-radius: 24px;
+  padding: 18px;
+}
+
+.glassCard h3,
+.tipCard strong {
+  margin: 0 0 8px;
+  display: block;
+  font-size: 1.05rem;
+}
+
+.glassCard p,
+.tipCard p {
+  margin: 0;
+  color: #94a3b8;
+  line-height: 1.55;
+}
+
+.sliderRow {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sliderRow input {
+  width: 100%;
+  accent-color: #22c55e;
+}
+
+.sliderRow strong {
+  min-width: 48px;
+  color: #bbf7d0;
+}
+
+.detectionsList {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.detItem {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 17px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.13);
+}
+
+.detItem span {
+  width: 12px;
+  height: 42px;
+  border-radius: 999px;
+  box-shadow: 0 0 20px currentColor;
+}
+
+.detItem strong {
+  display: block;
+  text-transform: capitalize;
+}
+
+.detItem small {
+  display: block;
+  margin-top: 2px;
+  color: #94a3b8;
+}
+
+.tipCard {
+  border-color: rgba(34, 197, 94, 0.24);
+  background:
+    linear-gradient(135deg, rgba(34, 197, 94, 0.14), rgba(56, 189, 248, 0.08)),
+    rgba(15, 23, 42, 0.72);
+}
+
+@media (max-width: 980px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .metricGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  .app {
+    width: min(95vw, 100%);
+    padding-top: 24px;
+  }
+
+  .cameraPanel,
+  .sidePanel {
+    border-radius: 24px;
+  }
+
+  .videoShell {
+    border-radius: 20px;
+  }
+
+  .metricGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .controls {
+    display: grid;
+  }
+
+  select,
+  .primaryBtn,
+  .dangerBtn {
+    width: 100%;
+  }
+}
